@@ -1,0 +1,11 @@
+{
+  "name": "Checklist MAPA - Alimentação Animal",
+  "short_name": "Checklist MAPA",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f2",
+  "theme_color": "#1f3d36",
+  "icons": [{"src": "icones/icone.svg", "sizes": "any", "type": "image/svg+xml"}]
+}

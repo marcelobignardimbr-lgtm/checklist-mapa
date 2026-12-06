@@ -1,0 +1,69 @@
+/* Relatórios em páginas A4 (794 x 1123 px). Cada página vira imagem no PDF:
+ * por isso tudo aqui começa em .rel- e não depende do resto da tela. */
+.rel-medir { position: absolute; left: -20000px; top: 0; visibility: hidden; }
+body.modo-relatorio { background: #d9d8d4; }
+body.modo-relatorio #conteudo { max-width: none; padding: 0; margin: 0; }
+.rel-barra { position: sticky; top: var(--altura-topo, 0); z-index: 15; display: flex; gap: .6rem; align-items: center; flex-wrap: wrap;
+  padding: .5rem 1rem; background: var(--grafite-escuro); color: #fff; }
+.rel-info { font-size: .85rem; opacity: .9; flex: 1 1 220px; }
+.rel-editor { max-width: 760px; margin: 0 auto; padding: 12px; }
+.rel-editor .botoes { flex-wrap: wrap; }
+.rel-editor select { margin-bottom: .5rem; }
+.rel-paginas { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 16px 0 40px; }
+
+.rel-pag { width: 794px; height: 1123px; flex: none; position: relative; overflow: hidden; background: #fff; color: #1f1f21;
+  font-family: Arial, Helvetica, sans-serif; font-size: 13px; line-height: 1.45; text-align: left; box-shadow: 0 2px 14px rgba(0, 0, 0, .25);
+  display: flex; flex-direction: column; padding: 36px 44px 32px; }
+.rel-pag * { box-sizing: border-box; }
+.rel-cab { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 3px solid #c9a13b; }
+.rel-cab-e { font-size: 14px; font-weight: bold; color: #1f3d36; }
+.rel-cab-d { font-size: 11px; color: #6b6b70; white-space: nowrap; }
+.rel-conteudo { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.rel-unid { flex: none; display: flow-root; }
+.rel-titulo { font-size: 21px; margin: 18px 0 10px; color: #1f3d36; }
+.rel-t { font-size: 18px; font-weight: bold; color: #1f3d36; margin: 20px 0 6px; }
+.rel-area { font-size: 12.5px; font-weight: bold; letter-spacing: .8px; color: #1f3d36; margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #c9a13b; }
+.rel-texto { font-size: 13px; margin: 0 0 6px; text-align: justify; overflow-wrap: anywhere; white-space: pre-wrap; }
+.rel-texto.topico { padding-left: 14px; text-indent: -10px; }
+.rel-texto.topico::before { content: "• "; }
+.rel-menor { font-size: 11.5px; margin: 4px 0; color: #55555a; overflow-wrap: anywhere; }
+.rel-menor.forte { color: #1f1f21; margin: 0 0 3px; }
+.rel-aviso { font-size: 11.5px; font-weight: bold; color: #8a6d0b; margin: 0 0 8px; }
+
+.rel-tab { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 4px 0; overflow-wrap: anywhere; }
+.rel-tab th, .rel-tab td { border: 1px solid #c9c7c0; padding: 3px 5px; vertical-align: top; text-align: left; }
+.rel-tab th { background: #1f3d36; color: #fff; font-weight: bold; }
+.rel-tab.ident { font-size: 12px; margin-bottom: 8px; }
+.rel-tab.ident th { width: 180px; background: #eceae5; color: #1f1f21; }
+.rel-tab.plano { font-size: 9px; line-height: 1.3; }
+.rel-tab.plano th { font-size: 8.5px; padding: 3px; }
+.rel-tab.plano td { padding: 3px; }
+.rel-tab.plano th:nth-child(1) { width: 30px; }
+.rel-tab.plano th:nth-child(2), .rel-tab.plano th:nth-child(4) { width: 130px; }
+.rel-tab.plano th:nth-child(6) { width: 58px; }
+.rel-tab.plano th:nth-child(7) { width: 56px; }
+.rel-tab.plano th:nth-child(9) { width: 36px; }
+.rel-tab.mapa { font-size: 11px; }
+.rel-tab.mapa th:nth-child(1) { width: 36px; }
+.rel-tab.mapa th:nth-child(4) { width: 82px; }
+.rel-tab tr.sec td { background: #eceae5; font-weight: bold; }
+.rel-tab.termo { font-size: 11px; margin-top: 10px; }
+.rel-tab.termo th:nth-child(1), .rel-tab.termo th:nth-child(2) { width: 28px; }
+.rel-tab.termo th:nth-child(n+4) { width: 38px; text-align: center; }
+.rel-tab.termo td.marca { text-align: center; font-weight: bold; }
+
+.rel-fileira { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 8px; }
+.rel-fig { margin: 0; }
+.rel-foto { width: 100%; height: 170px; background: #eceae5; border-radius: 5px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #6b6b70; }
+.rel-foto .inteira { max-width: 100%; max-height: 100%; display: block; }
+.rel-fig figcaption { font-size: 10px; line-height: 1.3; color: #55555a; margin-top: 3px; height: 26px; overflow: hidden; }
+.rel-campo { display: flex; gap: 8px; font-size: 11.5px; padding: 2px 0; border-bottom: 1px solid #eceae5; }
+.rel-campo b { flex: none; width: 150px; }
+.rel-campo span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.rel-assinaturas { display: flex; gap: 40px; margin-top: 30px; }
+.rel-assin { width: 300px; }
+.rel-assin .img { height: 80px; display: flex; align-items: flex-end; }
+.rel-assin .img img { max-height: 80px; max-width: 100%; display: block; }
+.rel-assin .lin { border-top: 1px solid #6b6b70; height: 5px; }
+.rel-assin .nome { font-size: 13px; font-weight: bold; }
+.rel-assin .cargo { font-size: 11px; color: #55555a; }

@@ -1,0 +1,686 @@
+{
+ "titulo": "Termo de Fiscalização de Autocontroles - Módulo I: Boas Práticas de Fabricação e Autocontroles",
+ "orgao": "MAPA / SDA / DIPOA - Alimentação Animal",
+ "fonte": "https://wikisda.agricultura.gov.br/manual_fiscalizacao_aa/manual_autocontrole_aa/001._tf_2024._modulo_i._apos_decreto.docx",
+ "legenda": {
+  "rr": "Risco Regulatório. Item escolhido por ser extremamente relevante, ligado a risco iminente à saúde animal ou humana. Não conformidade nele costuma levar a medida fiscal cautelar (autuação, apreensão, suspensão) e entra no cálculo do risco do estabelecimento.",
+  "o": "Item obrigatório. Toda não conformidade em item obrigatório leva a ação fiscal, mas nem toda leva a aumento do risco regulatório.",
+  "fonte_legenda": "Manual para o preenchimento do Termo de Fiscalização (BPF / Autocontroles), WikiSDA/MAPA, e Manual de caracterização de risco dos estabelecimentos."
+ },
+ "identificacao_estabelecimento": [
+  "Denominação do interessado",
+  "Nº Registro",
+  "Endereço",
+  "Município/UF",
+  "CNPJ/CPF",
+  "CEP",
+  "Telefone",
+  "E-mail",
+  "Coordenada geográfica",
+  "Nº Processo SEI"
+ ],
+ "secoes": [
+  {
+   "id": "A",
+   "titulo": "Documentação e registro",
+   "respostas": [
+    "C",
+    "NC",
+    "NA"
+   ],
+   "itens": [
+    {
+     "n": 1,
+     "texto": "Estabelecimento opera em atividades/categorias autorizadas no certificado de registro.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Estabelecimento opera em atividade ou categoria não autorizada no certificado de registro.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 2,
+     "texto": "Dispõe de responsável técnico (cite nome e inscrição no Conselho profissional).",
+     "rr": false,
+     "o": false,
+     "campos_extras": [
+      "nome_rt",
+      "inscricao_conselho"
+     ],
+     "constatacao_modelo": "Ausência de responsável técnico, ou responsável técnico sem inscrição no conselho informada.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 3,
+     "texto": "Planos de ação anteriores a essa fiscalização foram cumpridos.",
+     "rr": true,
+     "o": false,
+     "constatacao_modelo": "Planos de ação de fiscalizações anteriores não cumpridos.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 4,
+     "texto": "A empresa fornece os dados de fabricação, importação, exportação e comercialização de produtos destinados à alimentação animal.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Empresa não fornece os dados de fabricação, importação, exportação e comercialização.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 5,
+     "texto": "A formulação aprovada e/ou composição declarada na rotulagem do produto guarda(m) correlação com os produtos utilizados na fabricação, conforme registros de fabricação.",
+     "rr": true,
+     "o": true,
+     "constatacao_modelo": "Composição declarada no rótulo sem correlação com os produtos usados na fabricação.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 6,
+     "texto": "Os produtos acabados atendem à legislação vigente quanto ao registro, cadastro ou isenção, rotulagem e propaganda.",
+     "rr": true,
+     "o": false,
+     "constatacao_modelo": "Produto acabado em desacordo com a legislação de registro, cadastro ou isenção, rotulagem ou propaganda.",
+     "falha": "NC",
+     "local_aberto": false,
+     "pergunta_grau": "É alegação de tratar, prevenir ou curar doença?"
+    },
+    {
+     "n": 7,
+     "texto": "A ampliação, remodelação ou construção de dependências, instalações e equipamentos foram realizadas após a atualização da documentação em sistema informatizado, a avaliação e aprovação pelo serviço oficial.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Ampliação, reforma ou construção realizada sem atualização da documentação e sem aprovação do serviço oficial.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 8,
+     "texto": "Comunicou alterações de elementos informativos e documentais.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Alterações de dados informativos e documentais não comunicadas.",
+     "falha": "NC",
+     "local_aberto": false
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "titulo": "Condições gerais da área externa",
+   "respostas": [
+    "C",
+    "NC",
+    "NA"
+   ],
+   "itens": [
+    {
+     "n": 9,
+     "texto": "As condições externas da indústria atendem aos critérios de Boas Práticas de Fabricação.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Condições da área externa em desacordo com as boas práticas de fabricação.",
+     "falha": "NC",
+     "local_aberto": true,
+     "pergunta_grau": "É condição grave de conservação ou higiene?"
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "titulo": "Condições gerais da área interna",
+   "respostas": [
+    "C",
+    "NC",
+    "NA"
+   ],
+   "itens": [
+    {
+     "n": 10,
+     "texto": "Estruturas e materiais utilizados nas áreas internas, bem como os fluxos (de produtos e pessoas) são condizentes com as Boas Práticas de Fabricação.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Estruturas, materiais ou fluxos de produtos e pessoas em desacordo com as boas práticas de fabricação.",
+     "falha": "NC",
+     "local_aberto": true,
+     "pergunta_grau": "É condição grave de conservação ou higiene?"
+    },
+    {
+     "n": 11,
+     "texto": "Áreas, locais e estruturas são compatíveis com o volume de produção e atendem aos requisitos de armazenamento, dimensionamento e conservação exigidos pelas matérias-primas, insumos, produtos intermediários e produtos acabados desde a recepção até a expedição.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Áreas incompatíveis com o volume de produção ou com as exigências de armazenamento e conservação.",
+     "falha": "NC",
+     "local_aberto": true
+    },
+    {
+     "n": 12,
+     "texto": "Equipamentos da linha de produção são compatíveis e em número adequado à atividade.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Equipamentos da linha de produção incompatíveis com a atividade ou em número insuficiente.",
+     "falha": "NC",
+     "local_aberto": true
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "titulo": "Treinamentos",
+   "respostas": [
+    "C",
+    "NC",
+    "NA"
+   ],
+   "itens": [
+    {
+     "n": 13,
+     "texto": "Existe programa de treinamento de funcionários relativo à higiene pessoal e aspectos higiênico-sanitários e há evidências de que os treinamentos são eficientes.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Ausência de programa de treinamento em higiene, ou sem evidência de eficácia dos treinamentos.",
+     "falha": "NC",
+     "local_aberto": false
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "titulo": "Controle do processo produtivo",
+   "respostas": [
+    "C",
+    "NC",
+    "NA"
+   ],
+   "itens": [
+    {
+     "n": 14,
+     "texto": "O monitoramento dos parâmetros de processo é feito dentro da frequência prevista, tem sido capaz de identificar falhas e os registros dos parâmetros e das medidas corretivas estão disponíveis.",
+     "rr": true,
+     "o": false,
+     "constatacao_modelo": "Monitoramento dos parâmetros de processo fora da frequência prevista, sem registros ou sem medidas corretivas.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 15,
+     "texto": "Os ingredientes ou aditivos produzidos a partir de matérias-primas brutas são monitorados por meio de análises laboratoriais para a garantia da segurança, qualidade e inocuidade dos produtos.",
+     "rr": true,
+     "o": true,
+     "constatacao_modelo": "Ingredientes ou aditivos feitos de matérias-primas brutas sem monitoramento por análises laboratoriais.",
+     "aplicavel_somente_se": "Só se a fábrica produz ingredientes ou aditivos a partir de matérias-primas brutas.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 16,
+     "texto": "A verificação da eficiência do misturador é feita por meio de testes de homogeneidade de mistura, contém o procedimento descrito e a avaliação dos resultados de análise.",
+     "rr": true,
+     "o": false,
+     "constatacao_modelo": "Eficiência do misturador não verificada por teste de homogeneidade.",
+     "aplicavel_somente_se": "Só se a fábrica tem misturador e precisa verificar homogeneidade.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 17,
+     "texto": "O estabelecimento realiza o controle de seu processo produtivo, por meio de análises laboratoriais, necessárias à avaliação da conformidade dos produtos e adota medidas corretivas em casos de desvios.",
+     "rr": true,
+     "o": false,
+     "constatacao_modelo": "Processo produtivo sem controle por análises laboratoriais, ou sem medida corretiva diante de desvios.",
+     "falha": "NC",
+     "local_aberto": false
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "titulo": "Avaliação dos elementos de controle",
+   "respostas": [
+    "C",
+    "NC",
+    "NA"
+   ],
+   "itens": [
+    {
+     "n": 18,
+     "texto": "O estabelecimento dispõe de programa de autocontrole estruturados por meio de manuais e procedimentos escritos com vistas a garantir a inocuidade, a identidade, a qualidade e a segurança dos seus produtos.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Ausência de programa de autocontrole estruturado em manuais e procedimentos escritos.",
+     "falha": "NC",
+     "local_aberto": false
+    }
+   ]
+  },
+  {
+   "id": "F.1",
+   "titulo": "Qualificação de fornecedores e controle de matérias-primas, ingredientes e de embalagens",
+   "respostas": [
+    "C",
+    "NC",
+    "NA"
+   ],
+   "itens": [
+    {
+     "n": 19,
+     "texto": "O POP define os critérios e descreve os procedimentos para a qualificação de fornecedores e para a autocorreção e estes são atendidos.",
+     "rr": true,
+     "o": false,
+     "constatacao_modelo": "POP de qualificação de fornecedores ausente, incompleto ou não cumprido.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 20,
+     "texto": "O POP define os critérios, parâmetros e os procedimentos para o recebimento de matérias-primas e ingredientes e embalagens e para a autocorreção, e estes são atendidos.",
+     "rr": true,
+     "o": false,
+     "constatacao_modelo": "POP de recebimento de matérias-primas, ingredientes e embalagens ausente, incompleto ou não cumprido.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 21,
+     "texto": "As matérias-primas e ingredientes estão dentro do prazo de validade.",
+     "rr": true,
+     "o": true,
+     "constatacao_modelo": "Matéria-prima ou ingrediente com prazo de validade vencido.",
+     "falha": "NC",
+     "local_aberto": true
+    },
+    {
+     "n": 22,
+     "texto": "Adquire e utiliza apenas produtos permitidos por legislação e conforme indicações e modo de uso considerando o tipo de produto que elabora e as espécies/categorias.",
+     "rr": true,
+     "o": true,
+     "constatacao_modelo": "Uso de produto não permitido pela legislação ou fora da indicação, do modo de uso ou da espécie.",
+     "falha": "NC",
+     "local_aberto": true,
+     "pergunta_grau": "É produto proibido por legislação?",
+     "grau_sim": 2,
+     "grau_sem": 1
+    }
+   ]
+  },
+  {
+   "id": "F.2",
+   "titulo": "Limpeza/higienização de instalações, equipamentos e utensílios",
+   "respostas": [
+    "C",
+    "NC",
+    "NA"
+   ],
+   "itens": [
+    {
+     "n": 23,
+     "texto": "Todas as áreas, instalações, equipamentos e utensílios estão relacionadas no POP.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Áreas, instalações, equipamentos ou utensílios não relacionados no POP de limpeza.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 24,
+     "texto": "Para as áreas, instalações, equipamentos e utensílios do item anterior foram descritos critérios, frequências e os procedimentos de limpeza/higienização, de autocorreção, e há evidências de que estes são atendidos.",
+     "rr": true,
+     "o": false,
+     "constatacao_modelo": "Limpeza e higienização sem critérios, frequência ou registros, ou não cumprida.",
+     "falha": "NC",
+     "local_aberto": true
+    }
+   ]
+  },
+  {
+   "id": "F.3",
+   "titulo": "Higiene e saúde do pessoal",
+   "respostas": [
+    "C",
+    "NC",
+    "NA"
+   ],
+   "itens": [
+    {
+     "n": 25,
+     "texto": "O POP especifica os procedimentos em relação ao uso e higiene dos uniformes, hábitos higiênicos, higiene pessoal, higiene antes e durante as operações e à autocorreção, e estes são atendidos.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "POP de higiene e saúde do pessoal incompleto ou não cumprido.",
+     "falha": "NC",
+     "local_aberto": true
+    }
+   ]
+  },
+  {
+   "id": "F.4",
+   "titulo": "Potabilidade da água e higienização do reservatório",
+   "respostas": [
+    "C",
+    "NC",
+    "NA"
+   ],
+   "itens": [
+    {
+     "n": 26,
+     "texto": "O POP descreve todas as etapas desde a obtenção até o destino da água utilizada, e este corresponde à prática.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "POP de água não descreve as etapas da obtenção ao destino, ou difere da prática.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 27,
+     "texto": "O POP especifica o padrão de potabilidade da água, descreve os procedimentos de autocorreção, e estes são atendidos.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "POP de água sem padrão de potabilidade ou autocorreção, ou não cumprido.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 28,
+     "texto": "O POP especifica os procedimentos de limpeza e higienização de reservatórios, e estes são atendidos.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Limpeza e higienização do reservatório sem procedimento ou não cumprida.",
+     "falha": "NC",
+     "local_aberto": true
+    }
+   ]
+  },
+  {
+   "id": "F.5",
+   "titulo": "Prevenção de contaminação cruzada",
+   "respostas": [
+    "C",
+    "NC",
+    "NA"
+   ],
+   "itens": [
+    {
+     "n": 29,
+     "texto": "O POP identifica os perigos para cada etapa do processo, descreve as medidas preventivas correspondentes, os procedimentos de autocorreção, e estes são atendidos.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Perigos por etapa não identificados, ou medidas preventivas não cumpridas.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 30,
+     "texto": "A análise laboratorial proposta é capaz de detectar os perigos relacionados pela empresa para as matérias-primas, produtos e processo produtivo e são tomadas medidas corretivas quando dos desvios.",
+     "rr": true,
+     "o": false,
+     "constatacao_modelo": "Análise laboratorial incapaz de detectar os perigos identificados, ou sem medida corretiva diante de desvios.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 31,
+     "texto": "Caso utilize sequenciamento de produção como medida preventiva, descreve os critérios que determinam a sequência.",
+     "rr": true,
+     "o": false,
+     "constatacao_modelo": "Sequenciamento de produção usado como medida preventiva sem critérios descritos.",
+     "aplicavel_somente_se": "Só se usar sequenciamento de produção como medida preventiva (o próprio texto do item diz \"Caso utilize\").",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 32,
+     "texto": "Caso o sequenciamento de produção seja imprescindível como medida preventiva, os registros de produção permitem determinar a sequência real de produção e condizem com os critérios definidos no item anterior.",
+     "rr": true,
+     "o": true,
+     "constatacao_modelo": "Registros de produção não permitem determinar a sequência real, ou divergem dos critérios definidos.",
+     "aplicavel_somente_se": "Só se usar sequenciamento de produção como medida preventiva (o mesmo do item 31).",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 33,
+     "texto": "Caso a limpeza de linha (arraste, flushing ou outro método) seja imprescindível como medida preventiva, o procedimento de limpeza foi validado.",
+     "rr": true,
+     "o": false,
+     "constatacao_modelo": "Procedimento de limpeza de linha sem validação.",
+     "aplicavel_somente_se": "Só se a limpeza de linha (arraste, flushing ou outro) for medida preventiva imprescindível.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 34,
+     "texto": "Caso a limpeza de linha (arraste, flushing ou outro método) seja imprescindível como medida preventiva, o procedimento validado de limpeza de linha é respeitado.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Procedimento validado de limpeza de linha não respeitado.",
+     "aplicavel_somente_se": "Só se a limpeza de linha for medida preventiva imprescindível (o mesmo do item 33).",
+     "falha": "NC",
+     "local_aberto": true
+    },
+    {
+     "n": 35,
+     "texto": "Caso a limpeza de linha (arraste, flushing ou outro método) seja imprescindível como medida preventiva, os registros de produção permitem determinar a destinação do resíduo de limpeza ou do material utilizado.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Registros não permitem determinar a destinação do resíduo de limpeza de linha.",
+     "aplicavel_somente_se": "Só se a limpeza de linha for medida preventiva imprescindível (o mesmo do item 33).",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 36,
+     "texto": "Caso a limpeza de linha (arraste ou flushing) seja imprescindível como medida preventiva e o material seja reprocessado, o reprocessamento é seguro, existe descrição clara do procedimento e registros documentam sua execução.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Reprocessamento do material de limpeza sem procedimento claro ou sem registros.",
+     "aplicavel_somente_se": "Só se houver reprocessamento do material de limpeza de linha.",
+     "falha": "NC",
+     "local_aberto": false
+    }
+   ]
+  },
+  {
+   "id": "F.6",
+   "titulo": "Manutenção e calibração de equipamentos e instrumentos",
+   "respostas": [
+    "C",
+    "NC",
+    "NA"
+   ],
+   "itens": [
+    {
+     "n": 37,
+     "texto": "Todas as áreas, instalações, equipamentos e utensílios estão relacionados no POP de manutenção e calibração.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Áreas, instalações, equipamentos ou utensílios não relacionados no POP de manutenção e calibração.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 38,
+     "texto": "Para as áreas, instalações, equipamentos e utensílios do item anterior foram descritos critérios, frequências, os procedimentos de manutenção e calibração, de autocorreção e há evidências de que estes são atendidos.",
+     "rr": true,
+     "o": false,
+     "constatacao_modelo": "Manutenção e calibração sem critérios, frequência ou evidências de cumprimento.",
+     "falha": "NC",
+     "local_aberto": true
+    }
+   ]
+  },
+  {
+   "id": "F.7",
+   "titulo": "Controle integrado de pragas",
+   "respostas": [
+    "C",
+    "NC",
+    "NA"
+   ],
+   "itens": [
+    {
+     "n": 39,
+     "texto": "O POP especifica as medidas preventivas e os procedimentos de autocorreção adotados para o controle de pragas e há evidências de que estes são atendidos.",
+     "rr": true,
+     "o": false,
+     "constatacao_modelo": "Controle de pragas sem medidas preventivas ou autocorreção, ou sem evidências de cumprimento.",
+     "falha": "NC",
+     "local_aberto": true
+    }
+   ]
+  },
+  {
+   "id": "F.8",
+   "titulo": "Controle de resíduos e efluentes",
+   "respostas": [
+    "C",
+    "NC",
+    "NA"
+   ],
+   "itens": [
+    {
+     "n": 40,
+     "texto": "O POP especifica os procedimentos em relação ao controle de resíduos e efluentes, à autocorreção, e há evidências de que estes são atendidos.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Controle de resíduos e efluentes sem procedimento ou sem evidências de cumprimento.",
+     "lembrete_fiscalizacao": "Segundo o manual de preenchimento do MAPA, o fiscal avalia se resíduos de varredura, produtos vencidos e demais descartes estão identificados de modo que não se confundam com produto.",
+     "falha": "NC",
+     "local_aberto": true
+    }
+   ]
+  },
+  {
+   "id": "F.9",
+   "titulo": "Rastreabilidade e recolhimento de produtos",
+   "respostas": [
+    "C",
+    "NC",
+    "NA"
+   ],
+   "itens": [
+    {
+     "n": 41,
+     "texto": "Foi possível realizar a rastreabilidade de um lote de produto acabado.",
+     "rr": true,
+     "o": true,
+     "constatacao_modelo": "Não foi possível rastrear um lote de produto acabado.",
+     "falha": "NC",
+     "local_aberto": false
+    },
+    {
+     "n": 42,
+     "texto": "Mantém os registros e os tratamentos dados às reclamações de consumidores.",
+     "rr": false,
+     "o": false,
+     "constatacao_modelo": "Ausência de registros e de tratamento das reclamações de consumidores.",
+     "falha": "NC",
+     "local_aberto": false
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "titulo": "Outras constatações",
+   "respostas": [
+    "SIM",
+    "NAO"
+   ],
+   "observacao": "Nesta seção a resposta é SIM ou NÃO. Há irregularidade com SIM nos itens 43 a 46 e com NÃO no item 47.",
+   "itens": [
+    {
+     "n": 43,
+     "texto": "Omitiu ou declarou informações falsas à fiscalização, fraudou ou simulou a legalidade de documentos ou registros.",
+     "rr": true,
+     "o": false,
+     "constatacao_modelo": "Informações omitidas ou falsas à fiscalização, ou documentos e registros fraudados.",
+     "falha": "SIM",
+     "local_aberto": false
+    },
+    {
+     "n": 44,
+     "texto": "Impediu ou causou embaraço à fiscalização.",
+     "rr": true,
+     "o": false,
+     "constatacao_modelo": "Fiscalização impedida ou embaraçada.",
+     "falha": "SIM",
+     "local_aberto": false
+    },
+    {
+     "n": 45,
+     "texto": "Descumpriu medida de suspensão cautelar.",
+     "rr": true,
+     "o": false,
+     "constatacao_modelo": "Descumprimento de medida de suspensão cautelar.",
+     "falha": "SIM",
+     "local_aberto": false
+    },
+    {
+     "n": 46,
+     "texto": "Subtraiu, substituiu, removeu ou comercializou produtos apreendidos pela fiscalização.",
+     "rr": true,
+     "o": false,
+     "constatacao_modelo": "Produtos apreendidos subtraídos, substituídos, removidos ou comercializados.",
+     "falha": "SIM",
+     "local_aberto": false
+    },
+    {
+     "n": 47,
+     "texto": "Se o estabelecimento fabrica produto com medicamentos ou com produtos intermediários medicamentosos, existe autorização vigente.",
+     "rr": false,
+     "o": true,
+     "constatacao_modelo": "Fabricação com medicamento ou produto intermediário medicamentoso sem autorização vigente.",
+     "aplicavel_somente_se": "Só se o estabelecimento fabrica produto com medicamento ou intermediário medicamentoso.",
+     "falha": "NAO",
+     "local_aberto": false
+    }
+   ]
+  }
+ ],
+ "comentarios_gerais": {
+  "id": "H",
+  "titulo": "Comentários gerais",
+  "tipo": "texto_livre"
+ },
+ "conclusao": {
+  "id": "I",
+  "titulo": "Conclusão sobre as Boas Práticas de Fabricação e elementos de controle",
+  "opcoes": [
+   "O estabelecimento aplica as Boas Práticas de Fabricação conforme os procedimentos avaliados.",
+   "O estabelecimento aplica as Boas Práticas de Fabricação, com as ressalvas apontadas acima.",
+   "O estabelecimento não implementou efetivamente as Boas Práticas de Fabricação de acordo com os apontamentos acima. (RR)"
+  ],
+  "prazo_plano_de_acao": "Em todos os casos o estabelecimento tem 30 dias para enviar plano de ação ao SIPOA, identificando as medidas adotadas, os prazos e as não conformidades já consideradas solucionadas. Envio apenas por peticionamento eletrônico intercorrente no SEI."
+ },
+ "termos_lavrados_vinculados": [
+  "Auto de Infração",
+  "Termo de Colheita de amostra",
+  "Termo de Apreensão",
+  "Termo de Intimação",
+  "Termo de Suspensão"
+ ],
+ "fechamento": [
+  "Local e data",
+  "Responsável pelo estabelecimento (nome, RG/CPF)",
+  "Auditor Fiscal Federal Agropecuário (nome, carteira fiscal/RG)",
+  "Testemunha em caso de recusa ou ausência (nome, RG/CPF, endereço)"
+ ],
+ "nota_constatacao_modelo": "Frase curta, escrita em forma de constatacao (nao de pergunta), usada no relatorio descritivo quando o usuario nao escreveu observacao. Redacao nossa, nao e texto do MAPA. Editavel.",
+ "status_possiveis": {
+  "secoes_A_a_F9": [
+   "C",
+   "NC",
+   "NA",
+   "NAO_AVALIADO"
+  ],
+  "secao_G": [
+   "SIM",
+   "NAO",
+   "NAO_AVALIADO"
+  ],
+  "observacao": "C, NC, NA (e SIM/NAO na secao G) sao os status do termo oficial do MAPA. NAO_AVALIADO e um status proprio do app: item que o usuario ainda nao olhou. Nao existe 'conforme parcial': item parcialmente certo e registrado como NC, com a observacao do que falta."
+ }
+}

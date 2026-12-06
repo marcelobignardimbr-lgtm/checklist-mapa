@@ -1,0 +1,38 @@
+/* Ajustes deste app por cima do estilo base (verde escuro, para não confundir com o outro). */
+:root { --grafite: #1f3d36; --grafite-escuro: #142a25; }
+.cabecalho-visita { position: sticky; top: var(--altura-topo, 52px); z-index: 10; background: var(--fundo); padding: .5rem 0; border-bottom: 1px solid var(--linha); }
+.cabecalho-visita .abas { display: flex; gap: .25rem; overflow-x: auto; margin: .4rem 0 0; flex-wrap: nowrap; }
+.cabecalho-visita .aba { white-space: nowrap; text-decoration: none; }
+.placar-vivo { font-size: .85rem; color: var(--suave); }
+.cartao.item { margin: .8rem 0; border-left: 5px solid var(--linha); }
+.cartao.item.respondido { border-left-color: var(--verde); }
+.cartao.item.falhou { border-left-color: var(--vermelho); }
+.selos { display: flex; gap: .4rem; flex-wrap: wrap; margin: .35rem 0; }
+.selo { display: inline-block; font-size: .72rem; font-weight: bold; padding: .1rem .45rem; border-radius: 4px; }
+.selo.rr { background: var(--vermelho); color: #fff; }
+.selo.obr { border: 1px solid var(--amarelo); color: var(--amarelo); }
+li .selo { margin-left: .3rem; }
+.item .respostas { display: grid; grid-template-columns: repeat(2, 1fr); gap: .4rem; margin: .5rem 0; }
+.item .resp, .pergunta-grau .resp { border: 1px solid var(--linha); background: #fff; color: var(--texto); border-radius: 8px; padding: .6rem .4rem; cursor: pointer; }
+.item .resp.marcada.m-ok { background: var(--verde); border-color: var(--verde); color: #fff; }
+.item .resp.marcada.m-falha { background: var(--vermelho); border-color: var(--vermelho); color: #fff; }
+.item .resp.marcada.m-neutra { background: var(--grafite); border-color: var(--grafite); color: #fff; }
+.item .resp:disabled { cursor: default; }
+.pergunta-grau { background: var(--ouro-claro); border-radius: 8px; padding: .6rem; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin: .5rem 0; }
+.pergunta-grau span { flex: 1 1 100%; }
+.pergunta-grau .resp { min-width: 4rem; }
+.rotulo { font-size: .9rem; font-weight: bold; margin: .5rem 0 .3rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chip { border: 1px solid var(--linha); background: #fff; border-radius: 999px; padding: .3rem .7rem; font-size: .85rem; cursor: pointer; }
+.chip.sel { background: var(--grafite); border-color: var(--grafite); color: #fff; }
+.novo-local { display: flex; gap: .4rem; margin: .5rem 0; }
+.rodape-secao { display: flex; justify-content: space-between; gap: .5rem; margin: 1rem 0 2rem; }
+p.grande { font-size: 1.15rem; font-weight: bold; margin: .3rem 0; }
+.cartao.linha-cad { flex-wrap: wrap; gap: .5rem; }
+.linha-cad input { flex: 1; min-width: 0; }
+.linha-plano.atrasada { border-left: 5px solid var(--vermelho); }
+.situacao { font-size: .85rem; font-weight: bold; }
+.situacao.atrasada { color: var(--vermelho); }
+.situacao.alerta-prazo { color: var(--amarelo); }
+.filtros { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.historico { font-size: .85rem; color: var(--suave); padding-left: 1.1rem; }

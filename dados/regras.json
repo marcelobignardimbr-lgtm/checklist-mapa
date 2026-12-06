@@ -1,0 +1,144 @@
+{
+ "sugestoes_plano": {
+  "A": {
+   "acao_corretiva": "Regularizar a documentação/registro pendente e atualizar o sistema informatizado (SIPEAGRO) antes de retomar a atividade afetada.",
+   "base_normativa": ""
+  },
+  "B": {
+   "acao_corretiva": "Corrigir a condição externa apontada (limpeza, drenagem, vegetação, cercamento) e registrar a verificação.",
+   "base_normativa": ""
+  },
+  "C": {
+   "acao_corretiva": "Adequar estrutura, fluxo ou equipamento apontado. Se exigir reforma, atualizar a documentação e obter aprovação do serviço oficial antes (item 7 do termo).",
+   "base_normativa": ""
+  },
+  "D": {
+   "acao_corretiva": "Treinar os colaboradores envolvidos, registrar lista de presença e conteúdo, e avaliar a eficácia (observação em campo ou teste).",
+   "base_normativa": ""
+  },
+  "E": {
+   "acao_corretiva": "Restabelecer o monitoramento na frequência prevista, corrigir o desvio e registrar a medida corretiva. Revisar o POP se a frequência estava inadequada.",
+   "base_normativa": ""
+  },
+  "F": {
+   "acao_corretiva": "Estruturar o programa de autocontrole faltante em manual e POP escritos, aprovados, datados e assinados pela direção e pelo responsável pela qualidade.",
+   "base_normativa": "IN 4/2007, item 7.1 (POPs mínimos)"
+  },
+  "F.1": {
+   "acao_corretiva": "Revisar o POP de qualificação de fornecedores e recebimento, reavaliar fornecedores sem qualificação, conferir validade na recepção e bloquear o que estiver vencido.",
+   "base_normativa": "IN 4/2007, item 7.1"
+  },
+  "F.2": {
+   "acao_corretiva": "Incluir no POP as áreas, equipamentos e utensílios faltantes, com método, produto, concentração, tempo de ação e frequência. Reforçar os registros.",
+   "base_normativa": "IN 4/2007, item 7.1"
+  },
+  "F.3": {
+   "acao_corretiva": "Revisar o POP de higiene e saúde do pessoal (uniformes, hábitos, higiene antes e durante as operações) e treinar a equipe.",
+   "base_normativa": "IN 4/2007, item 7.1"
+  },
+  "F.4": {
+   "acao_corretiva": "Descrever no POP todas as etapas da água (captação até o uso), padrão de potabilidade, pontos de coleta, análises e limpeza de reservatórios, com registros.",
+   "base_normativa": "IN 4/2007, item 7.1"
+  },
+  "F.5": {
+   "acao_corretiva": "Identificar os perigos por etapa, definir sequenciamento e/ou limpeza de linha, validar o método de limpeza e manter registros que comprovem a sequência real e o destino do resíduo de limpeza.",
+   "base_normativa": "IN 4/2007, itens 6.2 e 7.1"
+  },
+  "F.6": {
+   "acao_corretiva": "Incluir todos os equipamentos e instrumentos no POP de manutenção e calibração, com cronograma, e regularizar calibrações vencidas.",
+   "base_normativa": "IN 4/2007, item 7.1"
+  },
+  "F.7": {
+   "acao_corretiva": "Revisar o controle integrado de pragas: medidas preventivas, croqui de iscas, produtos e frequência, laudos da empresa especializada e ação sobre vestígios encontrados.",
+   "base_normativa": "IN 4/2007, item 7.1"
+  },
+  "F.8": {
+   "acao_corretiva": "Definir no POP o responsável pelo destino dos resíduos, isolar, identificar e fechar o local de descarte, e segregar varredura e produtos vencidos para que não sejam confundidos com produto.",
+   "base_normativa": "IN 4/2007, item 7.12"
+  },
+  "F.9": {
+   "acao_corretiva": "Revisar o procedimento de rastreabilidade e recolhimento por lote (matéria-prima ao destino final), fazer simulado de rastreabilidade e manter registro das reclamações e seu tratamento.",
+   "base_normativa": "IN 4/2007, item 7.1"
+  },
+  "G": {
+   "acao_corretiva": "Levar à direção antes de qualquer resposta ao MAPA. Itens 43 a 46 são graves.",
+   "base_normativa": ""
+  }
+ },
+ "graus": {
+  "3": 2,
+  "5": 1,
+  "6": 2,
+  "9": 2,
+  "10": 2,
+  "14": 2,
+  "15": 2,
+  "17": 2,
+  "20": 2,
+  "21": 1,
+  "22": 1,
+  "24": 2,
+  "30": 2,
+  "31": 2,
+  "32": 2,
+  "33": 2,
+  "38": 2,
+  "39": 2,
+  "41": 2,
+  "43": 2,
+  "44": 2,
+  "45": 2,
+  "46": 2,
+  "47": 2
+ },
+ "frequencia_meses": {
+  "BAIXISSIMO": [
+   36,
+   30,
+   24
+  ],
+  "BAIXO": [
+   30,
+   24,
+   18
+  ],
+  "MEDIO": [
+   24,
+   18,
+   12
+  ],
+  "ALTO": [
+   18,
+   12,
+   9
+  ],
+  "ALTISSIMO": [
+   12,
+   9,
+   6
+  ]
+ },
+ "pesos": {
+  "rr_grau2": 10,
+  "rr_outros": 5,
+  "obrigatorio": 5,
+  "demais": 2
+ },
+ "locais_sugeridos": [
+  "Área externa",
+  "Recepção de matérias-primas",
+  "Almoxarifado / estoque de matérias-primas",
+  "Pesagem e dosagem",
+  "Mistura / produção",
+  "Envase e embalagem",
+  "Rotulagem",
+  "Estoque de produto acabado",
+  "Expedição",
+  "Laboratório / controle de qualidade",
+  "Vestiários e sanitários",
+  "Reservatório de água",
+  "Local de resíduos",
+  "Manutenção",
+  "Escritório / documentação"
+ ]
+}
