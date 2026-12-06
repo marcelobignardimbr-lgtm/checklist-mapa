@@ -73,7 +73,18 @@
           h('label', { class: 'campo' }, h('span', null, 'Não conformidades desta seção'), ncArea), refazer),
         h('div', { class: 'rodape-secao' },
           k > 0 ? h('a', { class: 'btn secundario', href: `#/avaliacao/${id}/${secoes[k - 1].id}` }, '← Anterior') : h('span'),
-          h('a', { class: 'btn primario', href: `#/avaliacao/${id}/${seguinte}` }, seguinte === 'resumo' ? 'Ver resumo →' : 'Próxima seção →')));
+          h('a', { class: 'btn primario', href: `#/avaliacao/${id}/${seguinte}` }, seguinte === 'resumo' ? 'Ver resumo →' : 'Próxima seção →')),
+        h('div', { class: 'cartao atalhos-secao' },
+          h('label', { class: 'campo' }, h('span', null, 'Pular para outra seção'),
+            h('select', { onchange: (e) => App.ir(`#/avaliacao/${id}/${e.target.value}`) },
+              ...secoes.map((x) => h('option', { value: x.id, selected: x.id === s.id }, `${x.id}. ${x.titulo}`)),
+              h('option', { value: 'resumo' }, 'Resumo'))),
+          // Prévia a qualquer momento, sem fechar o checklist; o "Voltar" de lá traz de volta a esta seção.
+          h('button', { type: 'button', class: 'btn ouro grande', onclick: async () => {
+            await salvar();
+            App.previa = { av: id, secao: s.id, rolar: true };
+            App.ir('#/relatorio/' + id);
+          } }, 'Ver prévia do relatório')));
     }
 
     function cartaoItem(item, aoMudarSecao) {
@@ -260,7 +271,7 @@
           h('div', { class: 'opcoes' }, ...opcoes.map((t, k) => h('label', { class: 'opcao' },
             h('input', { type: 'radio', name: 'conclusao', checked: escolhida === k, disabled: !aberta, onchange: () => { av.conclusao = k; salvar(); } }), ' ' + t))),
           aberta && av.conclusao !== null ? h('button', { class: 'link pequeno', onclick: async () => { av.conclusao = null; await salvar(); App.mostrar(); } }, 'Voltar à sugestão') : null),
-        h('p', null, h('a', { class: 'btn ouro grande', href: '#/relatorio/' + av.id }, 'Relatório e PDF')),
+        h('p', null, h('a', { class: 'btn ouro grande', href: '#/relatorio/' + av.id, onclick: () => { App.previa = null; } }, 'Relatório e PDF')),
         h('div', { class: 'cartao' }, h('h3', null, `Plano de ação desta avaliação: ${doPlano.length} linha(s)`),
           doPlano.length ? [h('div', { class: 'lista' }, ...doPlano.map((q) => PlanoTelas.cartao(q, est))),
             h('p', null, h('a', { href: '#/planos/' + av.id }, 'Abrir o plano desta avaliação'))]

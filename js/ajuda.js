@@ -7,6 +7,7 @@
     ['Fazer uma avaliação', [
       'Em Início, confira a data e toque em Começar.',
       'Responda por seção (A a G). Tudo é salvo sozinho.',
+      'No fim de cada seção: "Pular para outra seção" vai direto a qualquer uma, e "Ver prévia do relatório" mostra como está ficando, sem fechar a avaliação.',
       'Não avaliado é o estado inicial e não impede fechar. Não aplicável pede uma justificativa, que pode ser pulada.',
       'Itens 1 a 42: Conforme ou Não conforme. Itens 43 a 47: SIM ou NÃO. É irregularidade o SIM nos itens 43 a 46 e o NÃO no item 47.',
       'Em alguns itens (6, 9, 10 e 22) aparece uma pergunta a mais quando há falha. Ela muda o grau estimado.',

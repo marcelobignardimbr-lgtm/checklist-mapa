@@ -58,7 +58,7 @@
       catch (e) { if (e.name !== 'AbortError') U.aviso('O aparelho não abriu o envio. Salve o PDF e anexe.', 'erro'); }
     } }, 'Enviar');
     const barra = h('div', { class: 'rel-barra' },
-      h('a', { class: 'btn secundario', href: `#/avaliacao/${av.id}/resumo` }, '◀ Voltar'), preparar, salvarPdf, enviar, info);
+      h('a', { class: 'btn secundario', href: `#/avaliacao/${av.id}/${App.previa && App.previa.av === av.id ? App.previa.secao : 'resumo'}` }, '◀ Voltar'), preparar, salvarPdf, enviar, info);
 
     async function imagensProntas() {
       for (let i = 0; i < 80 && paginas.querySelector('.rel-foto[data-esperando]'); i++) await new Promise((ok) => setTimeout(ok, 250));
@@ -278,7 +278,8 @@
     const elemento = h('div', { class: 'rel' }, barra, editor, paginas);
 
     // Tela no modo relatório (fundo cinza, páginas em escala) até sair da rota.
-    const escala = () => { paginas.style.zoom = Math.min(1, (window.innerWidth - 24) / 794); };
+    // clientWidth: no celular, window.innerWidth cresce quando a página passa da tela e corta o relatório.
+    const escala = () => { paginas.style.zoom = Math.min(1, (document.documentElement.clientWidth - 24) / 794); };
     const sair = () => {
       document.body.classList.remove('modo-relatorio');
       window.removeEventListener('resize', escala);
@@ -292,6 +293,12 @@
       window.addEventListener('hashchange', sair);
       ajustar = escala;
       desenhar();
+      // Veio pelo botão de prévia: já mostra as páginas, abaixo das opções.
+      if (App.previa && App.previa.av === av.id && App.previa.rolar) {
+        App.previa.rolar = false;
+        const topo = paginas.getBoundingClientRect().top + window.scrollY - barra.offsetHeight - (document.getElementById('topo').offsetHeight || 0) - 8;
+        window.scrollTo(0, topo);
+      }
     });
     return elemento;
   }
