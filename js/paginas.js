@@ -38,8 +38,12 @@
         bloco.remove();
         nova();
         caixa.append(bloco);
+        return true; // foi para uma página nova
       }
+      return false;
     }
+    /* Põe um título no alto do bloco que acabou de abrir uma página. */
+    const continuacao = (no) => caixa.lastElementChild.prepend(no);
     /* Tabela que continua nas páginas seguintes, repetindo o cabeçalho. linhas = elementos <tr>. */
     function tabela(classe, linhaCab, linhas, titulo) {
       let corpo;
@@ -72,7 +76,7 @@
       return lista;
     }
     nova();
-    return { add, tabela, numerar };
+    return { add, continuacao, tabela, numerar };
   }
 
   raiz.Paginas = { criar, pedacos };

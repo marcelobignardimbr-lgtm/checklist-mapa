@@ -67,3 +67,16 @@ body.modo-relatorio #conteudo { max-width: none; padding: 0; margin: 0; }
 .rel-assin .lin { border-top: 1px solid #6b6b70; height: 5px; }
 .rel-assin .nome { font-size: 13px; font-weight: bold; }
 .rel-assin .cargo { font-size: 11px; color: #55555a; }
+
+/* Cada problema com as suas fotos (formato do relatório de auditoria). */
+.rel-linha-desc { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0 8px; }
+.rel-num { min-width: 34px; height: 24px; flex: none; padding: 0 5px; background: #1f3d36; color: #fff; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; }
+.rel-desc { flex: 1; min-width: 0; font-size: 14px; text-align: justify; padding-top: 2px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.rel-fotos { display: grid; gap: 10px; margin: 0 0 10px 46px; }
+.rel-fotos.n1, .rel-fotos.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rel-fotos.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rel-fotos .rel-foto { position: relative; height: auto; aspect-ratio: 4 / 3; }
+.rel-fotos.n1 .rel-foto, .rel-fotos.n2 .rel-foto { aspect-ratio: 8 / 5; }
+.rel-fotos .rel-foto .fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(14px); transform: scale(1.2); }
+.rel-fotos .rel-foto .inteira { position: relative; height: 100%; max-height: none; object-fit: contain; }
+.rel-fim { border-bottom: 1px solid #c9c7c0; }

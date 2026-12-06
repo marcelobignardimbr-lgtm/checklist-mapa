@@ -52,8 +52,8 @@
     return extras.length ? `${p.texto.slice(0, -1)} (${extras.join('; ')})${p.texto.slice(-1)}` : p.texto;
   }
 
-  /* modo 'paragrafo': um texto corrido; modo 'lista': uma frase por linha. */
-  const textoDaArea = (area, modo, opcoes) => area.problemas.map((p) => comMarcas(p, opcoes)).join(modo === 'lista' ? '\n' : ' ');
+  /* modo 'paragrafo': um texto corrido; 'pontos' e 'lista': uma frase por linha. */
+  const textoDaArea = (area, modo, opcoes) => area.problemas.map((p) => comMarcas(p, opcoes)).join(modo === 'paragrafo' ? ' ' : '\n');
 
   /* Pacote para colar no Claude (modo "texto polido"). */
   function pacote(lista) {

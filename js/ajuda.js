@@ -36,6 +36,7 @@
       'Assine no fim do Resumo, antes de fechar o checklist.',
       'No Resumo, toque em Relatório e PDF.',
       'Escolha: relatório descritivo, plano de ação no modelo do MAPA ou termo com os 47 itens.',
+      'No descritivo, cada problema aparece com as suas fotos logo abaixo. Também dá para escolher parágrafo corrido ou tópicos.',
       'No descritivo, você pode reescrever os textos. "Copiar para o Claude" prepara o texto para melhorar a redação.',
       'Toque em Preparar PDF e depois em Salvar PDF. O app não envia nada ao MAPA.',
     ]],

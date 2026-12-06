@@ -5,7 +5,7 @@
   const { h } = U;
 
   const DOCS = { descritivo: 'Relatório descritivo', mapa: 'Plano de ação (modelo do MAPA)', termo: 'Termo com os 47 itens' };
-  const PADRAO = { modo: 'paragrafo', numero: false, critico: true, plano: true, fichas: true, porLocal: false };
+  const PADRAO = { modo: 'pontos', numero: false, critico: true, plano: true, fichas: true, porLocal: false };
   const FICHA = [['origem', 'Origem'], ['data_constatacao', 'Constatação'], ['documento_vinculado', 'Documento vinculado'], ['base_normativa', 'Base normativa'],
     ['produto_lote_afetado', 'Produto/lote/área'], ['abrangencia', 'Impacto em produto expedido'], ['causa_raiz', 'Causa raiz'], ['categoria_causa', 'Categoria da causa'],
     ['acao_imediata', 'Ação imediata'], ['acao_corretiva', 'Ação corretiva'], ['acao_preventiva', 'Ação preventiva'], ['responsavel', 'Responsável'], ['setor', 'Setor'],
@@ -29,7 +29,8 @@
     const nomesLocais = (ids) => (ids || []).map((id) => (est.locais.find((l) => l.id === id) || {}).nome).filter(Boolean).join(', ');
 
     const modoDe = (a) => (rel.areas[a.id] && rel.areas[a.id].modo) || op.modo;
-    const autoDe = (a) => Descritivo.textoDaArea(a, modoDe(a), op);
+    // Em "pontos" o número do item vai no selo, não no texto.
+    const autoDe = (a) => Descritivo.textoDaArea(a, modoDe(a), modoDe(a) === 'pontos' ? { ...op, numero: false } : op);
     const textoDe = (a) => (rel.areas[a.id] && rel.areas[a.id].texto !== undefined ? rel.areas[a.id].texto : autoDe(a));
 
     /* ---------- barra e PDF ---------- */
@@ -76,9 +77,39 @@
       Fotos.endereco(id).then((u) => {
         caixa.removeAttribute('data-esperando');
         if (!u) { caixa.append(h('span', null, 'Foto não disponível')); return; }
+        // Atrás, a mesma foto desfocada preenche as sobras, sem cortar a foto da frente.
+        if (legenda === null) caixa.append(h('img', { class: 'fundo', src: u, alt: '' }));
         caixa.append(h('img', { class: 'inteira', src: u, alt: 'Foto' }));
       });
-      return h('figure', { class: 'rel-fig' }, caixa, h('figcaption', null, legenda));
+      return legenda === null ? caixa : h('figure', { class: 'rel-fig' }, caixa, h('figcaption', null, legenda));
+    }
+
+    /* Formato do relatório de auditoria: cada problema com as suas fotos logo abaixo e um traço no fim. */
+    function pontos(pg, a) {
+      const linhasTexto = textoDe(a).split('\n').map((t) => t.trim()).filter(Boolean);
+      // Texto editado com outra quantidade de linhas: não dá para saber de quem é cada foto, então vão no fim da área.
+      const casam = linhasTexto.length === a.problemas.length;
+      const lista = linhasTexto.map((t, k) => ({ t, q: casam ? a.problemas[k] : null }));
+      const soltas = casam ? [] : a.problemas.flatMap((q) => q.fotos);
+      const nome = a.nome.toLocaleUpperCase('pt-BR');
+      lista.forEach(({ t, q }, k) => {
+        const selo = op.numero && q ? [...q.itens].sort((x, y) => x - y).join(', ') : '•';
+        const linha = h('div', { class: 'rel-linha-desc' }, h('div', { class: 'rel-num' }, selo), h('div', { class: 'rel-desc' }, t));
+        const ids = q ? q.fotos : k === lista.length - 1 ? soltas : [];
+        const porFileira = Math.min(ids.length, 3);
+        const fileiras = [];
+        for (let i = 0; i < ids.length; i += porFileira)
+          fileiras.push(h('div', { class: `rel-fotos n${porFileira}` }, ...ids.slice(i, i + porFileira).map((f) => foto(f, null))));
+        // Texto e até 2 fileiras ficam na mesma página; com mais, a página pode quebrar entre fileiras.
+        const juntas = fileiras.length <= 2 ? fileiras.length : 1;
+        const pecas = [[linha, ...fileiras.slice(0, juntas)], ...fileiras.slice(juntas).map((f) => [f])];
+        pecas[pecas.length - 1].push(h('div', { class: 'rel-fim' }));
+        pecas.forEach((nos, i) => {
+          const primeira = k === 0 && i === 0;
+          const novaPagina = pg.add(primeira ? h('h3', { class: 'rel-area' }, nome) : null, ...nos);
+          if (novaPagina && !primeira) pg.continuacao(h('h3', { class: 'rel-area' }, nome + ' (continuação)'));
+        });
+      });
     }
     const curta = (t) => (t.length > 60 ? t.slice(0, 57).trim() + '…' : t);
 
@@ -95,6 +126,7 @@
       if (!areas.length) { pg.add(p('rel-texto', 'Não foram registradas não conformidades nesta avaliação.')); pg.add(Assinaturas.noRelatorio(av, est)); return; }
       for (const a of areas) {
         const modo = modoDe(a);
+        if (modo === 'pontos') { pontos(pg, a); continue; }
         const partes = Paginas.pedacos(textoDe(a));
         const titulo = h('h3', { class: 'rel-area' }, a.nome.toLocaleUpperCase('pt-BR'));
         const bloco = (t) => p('rel-texto' + (modo === 'lista' ? ' topico' : ''), t);
@@ -216,6 +248,7 @@
       return h('label', { class: 'opcao' }, h('input', { type: 'checkbox', checked: op[chave], onchange: (e) => { op[chave] = rel.opcoes[chave] = e.target.checked; salvar(); desenharEditor(); desenhar(); } }), ' ' + rotulo);
     }
     const seletorModo = (atual, aoMudar) => h('select', { onchange: (e) => aoMudar(e.target.value) },
+      h('option', { value: 'pontos', selected: atual === 'pontos' }, 'Cada problema com suas fotos'),
       h('option', { value: 'paragrafo', selected: atual === 'paragrafo' }, 'Parágrafo corrido'),
       h('option', { value: 'lista', selected: atual === 'lista' }, 'Em tópicos'));
 
@@ -247,6 +280,7 @@
       return h('div', { class: 'cartao' }, h('h3', null, a.nome),
         mudou ? h('p', { class: 'msg-erro' }, 'O checklist mudou depois que você editou este texto. Confira, ou volte ao texto automático.') : null,
         seletorModo(modoDe(a), (v) => { guardado().modo = v; delete guardado().texto; salvar(); desenharEditor(); desenhar(); }),
+        modoDe(a) === 'pontos' ? h('p', { class: 'dica' }, 'Uma linha para cada problema. Se mudar a quantidade de linhas, as fotos vão para o fim da área.') : null,
         area,
         h('div', { class: 'botoes' }, h('button', { type: 'button', class: 'btn secundario pequeno', onclick: () => copiar([a]) }, 'Copiar para o Claude'), refazer));
     }
