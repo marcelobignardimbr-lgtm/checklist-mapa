@@ -22,7 +22,7 @@
     ['Nota sugerida', [
       'É uma simulação interna, nunca a classificação oficial do MAPA.',
       'Grau regulatório estimado: 0, 1 ou 2, o maior entre as falhas.',
-      'Índice interno de 0 a 100. Com falha em item RR, a faixa é no máximo "Atenção". SIM nos itens 43 a 46 deixa "Crítico".',
+      'Índice interno de 0 a 100. Com falha em item RR ou de grau 2, a faixa é no máximo "Atenção". SIM nos itens 43 a 46 deixa "Crítico".',
       'A conclusão é sugerida pelo app e você pode trocar.',
     ]],
     ['Plano de ação', [

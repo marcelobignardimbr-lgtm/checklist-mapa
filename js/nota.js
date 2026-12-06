@@ -46,7 +46,7 @@
     let faixa = FAIXAS.find(([min]) => indice >= min)[1];
     let limitada = false;
     if (grave) { grau = 2; faixa = 'Crítico'; }
-    else if (falhasRR.length && faixa === 'Conforme') { faixa = 'Atenção'; limitada = true; }
+    else if ((falhasRR.length || grau === 2) && faixa === 'Conforme') { faixa = 'Atenção'; limitada = true; }
 
     const conclusao = !avaliados ? null : falhasRR.length ? 2 : falhas.length ? 1 : 0;
 

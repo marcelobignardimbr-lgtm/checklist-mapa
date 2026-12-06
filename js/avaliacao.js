@@ -244,7 +244,7 @@
           r.avaliados ? [
             h('p', { class: 'grande' }, `Grau regulatório estimado: ${r.grau}`),
             h('p', { class: 'grande' }, `Índice interno de atenção: ${r.indice} · ${r.faixa}`),
-            r.limitada ? h('p', null, 'Faixa limitada a "Atenção" porque há falha em item RR.') : null,
+            r.limitada ? h('p', null, `Faixa limitada a "Atenção" porque há ${r.falhasRR.length ? 'falha em item RR' : 'falha de grau 2'}.`) : null,
             r.grave ? h('p', null, 'Há irregularidade grave nos itens 43 a 46: grau 2 e faixa Crítico.') : null,
             r.perguntasAbertas.length ? h('p', { class: 'msg-erro' }, `Falta responder a pergunta extra do(s) item(ns) ${r.perguntasAbertas.join(', ')}. Enquanto isso, o grau não sobe por causa deles.`) : null,
             h('label', { class: 'campo' }, h('span', null, 'Risco intrínseco do estabelecimento (opcional)'),
