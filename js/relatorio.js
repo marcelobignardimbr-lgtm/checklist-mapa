@@ -5,7 +5,7 @@
   const { h } = U;
 
   const DOCS = { descritivo: 'Relatório descritivo', mapa: 'Plano de ação (modelo do MAPA)', termo: 'Termo com os 47 itens' };
-  const PADRAO = { modo: 'pontos', numero: false, critico: true, plano: true, fichas: true, porLocal: false };
+  const PADRAO = { modo: 'pontos', numero: true, critico: true, plano: true, fichas: true, porLocal: false };
   const FICHA = [['origem', 'Origem'], ['data_constatacao', 'Constatação'], ['documento_vinculado', 'Documento vinculado'], ['base_normativa', 'Base normativa'],
     ['produto_lote_afetado', 'Produto/lote/área'], ['abrangencia', 'Impacto em produto expedido'], ['causa_raiz', 'Causa raiz'], ['categoria_causa', 'Categoria da causa'],
     ['acao_imediata', 'Ação imediata'], ['acao_corretiva', 'Ação corretiva'], ['acao_preventiva', 'Ação preventiva'], ['responsavel', 'Responsável'], ['setor', 'Setor'],
@@ -85,6 +85,10 @@
     }
 
     /* Formato do relatório de auditoria: cada problema com as suas fotos logo abaixo e um traço no fim. */
+    // Letra da seção + número do item (B9, C10; nas seções com ponto, F.1-19).
+    const secaoDe = new Map(checklist.secoes.flatMap((s) => s.itens.map((i) => [i.n, s.id])));
+    const rotuloItem = (n) => { const s = secaoDe.get(n) || ''; return s + (s.includes('.') ? '-' : '') + n; };
+
     function pontos(pg, a) {
       const linhasTexto = textoDe(a).split('\n').map((t) => t.trim()).filter(Boolean);
       // Texto editado com outra quantidade de linhas: não dá para saber de quem é cada foto, então vão no fim da área.
@@ -93,7 +97,7 @@
       const soltas = casam ? [] : a.problemas.flatMap((q) => q.fotos);
       const nome = a.nome.toLocaleUpperCase('pt-BR');
       lista.forEach(({ t, q }, k) => {
-        const selo = op.numero && q ? [...q.itens].sort((x, y) => x - y).join(', ') : '•';
+        const selo = op.numero && q ? [...q.itens].sort((x, y) => x - y).map(rotuloItem).join(', ') : '•';
         const linha = h('div', { class: 'rel-linha-desc' }, h('div', { class: 'rel-num' }, selo), h('div', { class: 'rel-desc' }, t));
         const ids = q ? q.fotos : k === lista.length - 1 ? soltas : [];
         const porFileira = Math.min(ids.length, 3);
