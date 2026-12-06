@@ -5,7 +5,7 @@
   const { h } = U;
 
   const DOCS = { descritivo: 'Relatório descritivo', mapa: 'Plano de ação (modelo do MAPA)', termo: 'Termo com os 47 itens' };
-  const PADRAO = { modo: 'pontos', numero: true, critico: true, plano: true, fichas: true, porLocal: false };
+  const PADRAO = { modo: 'pontos', numero: true, pergunta: true, critico: true, plano: true, fichas: true, porLocal: false };
   const FICHA = [['origem', 'Origem'], ['data_constatacao', 'Constatação'], ['documento_vinculado', 'Documento vinculado'], ['base_normativa', 'Base normativa'],
     ['produto_lote_afetado', 'Produto/lote/área'], ['abrangencia', 'Impacto em produto expedido'], ['causa_raiz', 'Causa raiz'], ['categoria_causa', 'Categoria da causa'],
     ['acao_imediata', 'Ação imediata'], ['acao_corretiva', 'Ação corretiva'], ['acao_preventiva', 'Ação preventiva'], ['responsavel', 'Responsável'], ['setor', 'Setor'],
@@ -87,6 +87,7 @@
     /* Formato do relatório de auditoria: cada problema com as suas fotos logo abaixo e um traço no fim. */
     // Letra da seção + número do item (B9, C10; nas seções com ponto, F.1-19).
     const secaoDe = new Map(checklist.secoes.flatMap((s) => s.itens.map((i) => [i.n, s.id])));
+    const textoItem = new Map(checklist.secoes.flatMap((s) => s.itens.map((i) => [i.n, i.texto])));
     const rotuloItem = (n) => { const s = secaoDe.get(n) || ''; return s + (s.includes('.') ? '-' : '') + n; };
 
     function pontos(pg, a) {
@@ -98,7 +99,12 @@
       const nome = a.nome.toLocaleUpperCase('pt-BR');
       lista.forEach(({ t, q }, k) => {
         const selo = op.numero && q ? [...q.itens].sort((x, y) => x - y).map(rotuloItem).join(', ') : '•';
-        const linha = h('div', { class: 'rel-linha-desc' }, h('div', { class: 'rel-num' }, selo), h('div', { class: 'rel-desc' }, t));
+        // A pergunta do checklist fica acima do texto do problema (só neste relatório; com 2 ou mais itens, cada uma leva o seu marcador).
+        const nums = q ? [...q.itens].sort((x, y) => x - y) : [];
+        const perguntas = op.pergunta && nums.length
+          ? h('div', { class: 'rel-pergunta' }, ...nums.map((n) => h('div', null, (nums.length > 1 ? rotuloItem(n) + ': ' : '') + (textoItem.get(n) || ''))))
+          : null;
+        const linha = h('div', { class: 'rel-linha-desc' }, h('div', { class: 'rel-num' }, selo), h('div', { class: 'rel-desc' }, perguntas, t));
         const ids = q ? q.fotos : k === lista.length - 1 ? soltas : [];
         const porFileira = Math.min(ids.length, 3);
         const fileiras = [];
@@ -305,7 +311,7 @@
             for (const g of Object.values(rel.areas)) { delete g.modo; delete g.texto; }
             salvar(); desenharEditor(); desenhar();
           })),
-          marcador('critico', 'Marcar o que é crítico (RR)'), marcador('numero', 'Mostrar o número do item'),
+          marcador('critico', 'Marcar o que é crítico (RR)'), marcador('numero', 'Mostrar o número do item'), marcador('pergunta', 'Mostrar a pergunta do item'),
           marcador('plano', 'Plano de ação no fim'), op.plano ? [marcador('fichas', 'Incluir os detalhes de cada ação'), marcador('porLocal', 'Separar o plano por local')] : null,
           areas.length > 1 ? h('p', null, h('button', { type: 'button', class: 'btn secundario pequeno', onclick: () => copiar(areas) }, 'Copiar todas as áreas para o Claude')) : null),
         areas.length ? h('p', { class: 'dica' }, 'Você pode reescrever os textos abaixo. O checklist não muda.') : null,
